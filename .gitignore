@@ -1,0 +1,12 @@
+# imagens que não são usadas pelo site (ficam só no computador)
+assets/moto.png
+assets/cachoeira.png
+assets/cachoeira-mata.jpg
+assets/cachoeira-paredao.jpg
+
+# sistema e editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.claude/

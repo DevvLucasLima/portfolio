@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="day">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Lucas Araujo de Lima · Portfólio</title>
+  <meta name="description" content="Lucas Araujo de Lima: engenharia de dados, desenvolvimento full stack e automação com IA. Guaíba, RS." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Preloader -->
+  <div id="preloader" aria-hidden="true">
+    <svg class="pre-leaf" viewBox="0 0 64 64"><path d="M12 52C12 28 28 12 54 10c0 26-16 42-40 42z"/><path class="rib" d="M12 52 40 24"/></svg>
+    <p>Preparando a trilha…</p>
+  </div>
+
+  <div class="vine" aria-hidden="true"><span id="vineBar"></span></div>
+  <canvas id="ambient" aria-hidden="true"></canvas>
+
+  <!-- Navegação -->
+  <header class="nav" id="nav">
+    <a href="#inicio" class="brand">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 52C12 28 28 12 54 10c0 26-16 42-40 42z"/><path class="rib" d="M12 52 40 24"/></svg>
+      lucas<span>.dev</span>
+    </a>
+    <nav class="menu" id="menu">
+      <a href="#sobre">Sobre</a>
+      <a href="#habilidades">Habilidades</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#producao">Deploy</a>
+      <a href="#trilha">Trajetória</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="soundToggle" aria-pressed="false" aria-label="Ligar sons da natureza" title="Sons da natureza">
+        <svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="wave" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/><path class="mute" d="M16 9l5 6M21 9l-5 6"/></svg>
+      </button>
+      <button class="icon-btn" id="themeToggle" aria-label="Alternar dia e noite" title="Dia / noite">
+        <svg class="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO: céu, morros e mata -->
+    <section id="inicio" class="hero">
+      <div class="sky sky-day"></div>
+      <div class="sky sky-night"></div>
+      <div class="stars" id="stars"></div>
+      <div class="sun"></div>
+      <div class="moon"></div>
+      <div class="clouds">
+        <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div><div class="cloud c4"></div>
+      </div>
+      <div class="birds" id="birds"></div>
+
+      <svg class="layer m1" data-speed="0.35" data-depth="6" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 230 Q 120 120 260 190 T 540 150 T 820 170 T 1100 120 T 1440 170 V400 H0Z"/>
+      </svg>
+      <svg class="layer m2" data-speed="0.25" data-depth="12" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 270 Q 200 160 420 250 T 860 220 T 1240 210 T 1440 240 V400 H0Z"/>
+      </svg>
+      <div class="mist" aria-hidden="true"></div>
+      <svg class="layer m3" data-speed="0.15" data-depth="18" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 320 Q 180 240 380 300 T 780 285 T 1160 300 T 1440 280 V400 H0Z"/>
+      </svg>
+      <svg class="layer trees-back" id="treesBack" data-speed="0.08" data-depth="26" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+
+      <div class="hero-content">
+        <p class="hello reveal">Olá, eu sou</p>
+        <h1 class="name reveal">Lucas <span class="surname">Araujo de Lima</span></h1>
+        <p class="role reveal"><span id="typed"></span><span class="caret">|</span></p>
+        <p class="tagline reveal">Transformo dados em decisões e ideias em aplicações, com a mesma calma de quem sobe um morro para ver a vista lá de cima.</p>
+        <div class="cta reveal">
+          <a href="#projetos" class="btn btn-primary">Ver projetos</a>
+          <a href="#contato" class="btn btn-ghost">Falar comigo</a>
+        </div>
+      </div>
+
+      <figure class="hero-code" aria-label="Trecho de código descrevendo um fim de semana do Lucas">
+        <div class="code-bar"><i></i><i></i><i></i><span>fim_de_semana.py</span></div>
+        <pre id="heroCode"></pre>
+      </figure>
+
+      <svg class="layer trees-front" id="treesFront" data-speed="0" data-depth="36" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+
+      <a href="#sobre" class="scroll-hint" aria-label="Descer para a próxima seção">
+        <span>role para explorar</span>
+        <i></i>
+      </a>
+    </section>
+
+    <!-- SOBRE -->
+    <section id="sobre" class="section dark forest-floor">
+      <div class="container about">
+        <div class="photos reveal">
+          <figure class="polaroid p1">
+            <div class="shot" style="--oy:.72">
+              <div class="shot-inner">
+                <img src="assets/moto-rio.jpg" alt="Lucas encostado na moto em uma estrada de chão, com rio e mata ao fundo" loading="lazy" />
+              </div>
+            </div>
+            <figcaption>estrada de chão, moto e rio</figcaption>
+          </figure>
+          <figure class="polaroid p2">
+            <div class="shot" style="--oy:.62">
+              <div class="shot-inner">
+                <img src="assets/lucas-cachoeira.jpg" alt="Lucas de costas em frente a uma cachoeira alta caindo de um paredão de pedra" loading="lazy" />
+                <span class="wf" style="--x:44.5%;--y:6%;--w:13%;--h:58%" aria-hidden="true"><i></i><i></i></span>
+                <span class="mist" style="--x:51%;--y:64%" aria-hidden="true"></span>
+              </div>
+            </div>
+            <figcaption>onde recarrego as energias</figcaption>
+          </figure>
+        </div>
+        <div class="about-text">
+          <span class="eyebrow reveal">01 · Sobre mim</span>
+          <h2 class="reveal">Entre linhas de código e trilhas na mata</h2>
+          <p class="reveal">Trabalho com engenharia de dados, desenvolvimento de aplicações e automação. Na Datateck, transformo processos manuais e cheios de erro em sistemas integrados: pipelines ETL/ELT com Airflow e BigQuery, APIs que fazem ferramentas diferentes conversarem e agentes de IA que ajudam a equipe no dia a dia.</p>
+          <p class="reveal">Gosto de entender o problema por inteiro e validar o dado na origem antes de escrever a primeira linha, do mesmo jeito que estudo o caminho antes de encarar uma trilha. Sou técnico em TI e estou cursando Engenharia de Software.</p>
+          <p class="reveal">Quando saio do computador, provavelmente estou de moto por alguma estrada de chão, atrás de um rio, de um morro ou de uma cachoeira nova. É lá que as melhores ideias aparecem.</p>
+          <div class="stats reveal">
+            <div><strong data-count="3" data-suffix="+">0</strong><span>anos codando</span></div>
+            <div><strong data-count="20" data-suffix="+">0</strong><span>projetos</span></div>
+            <div><strong data-count="99" data-final="∞">0</strong><span>cachoeiras a visitar</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container offline">
+        <p class="offline-title reveal">fora do código, na mochila…</p>
+        <div class="offline-grid">
+          <article class="hobby hobby-nature reveal">
+            <svg class="hobby-art nature-art" viewBox="0 0 320 160" aria-hidden="true">
+              <circle class="n-sun" cx="250" cy="42" r="18"/>
+              <path class="n-m1" d="M0 150 L70 60 L120 110 L170 40 L240 120 L320 70 V160 H0Z"/>
+              <path class="n-rock" d="M150 160 V70 Q160 62 170 70 V160Z"/>
+              <path class="n-water" d="M160 72 V150"/>
+              <path class="n-water n-water2" d="M156 76 V150"/>
+              <path class="n-water n-water3" d="M164 76 V150"/>
+              <ellipse class="n-pool" cx="160" cy="152" rx="46" ry="7"/>
+              <path class="n-tree" d="M40 150 l12 -34 l12 34Z M262 150 l10 -28 l10 28Z M290 150 l9 -24 l9 24Z"/>
+            </svg>
+            <div class="hobby-text">
+              <span class="hobby-tag">o principal</span>
+              <h3>Natureza</h3>
+              <p>Trilha, rio, morro e cachoeira. É lá que eu desligo do teclado e volto com as melhores ideias. A lista de cachoeiras para conhecer nunca termina.</p>
+            </div>
+          </article>
+          <article class="hobby hobby-moto reveal">
+            <svg class="moto-svg hobby-art moto-art" viewBox="0 0 122 72" aria-hidden="true">
+              <g class="wheel w1"><circle class="tire" cx="24" cy="54" r="13"/><circle class="rim" cx="24" cy="54" r="6.5"/><path class="spokes" d="M24 47.5v13M17.5 54h13"/></g>
+              <g class="wheel w2"><circle class="tire" cx="98" cy="54" r="13"/><circle class="rim" cx="98" cy="54" r="6.5"/><path class="spokes" d="M98 47.5v13M91.5 54h13"/></g>
+              <path class="fender" d="M8 47 Q14 34 32 37"/>
+              <path class="fender" d="M88 42 Q98 35 108 43"/>
+              <path class="arm" d="M24 54 L54 50"/>
+              <path class="pipe" d="M60 55 L34 51 L16 49"/>
+              <rect class="engine" x="48" y="38" width="22" height="15" rx="4"/>
+              <path class="frame" d="M50 38 L46 30 L84 28 M84 28 L98 54"/>
+              <path class="seat" d="M30 33 Q40 26 56 29 L54 33 L32 36 Z"/>
+              <path class="tank" d="M54 30 Q64 17 84 25 L82 31 Z"/>
+              <path class="frame" d="M82 22 L88 17 L95 18"/>
+              <circle class="light" cx="92" cy="28" r="3.8"/>
+              <path class="rider" d="M60 18 L50 30 M59 21 L86 20 M50 30 L63 39 L60 50"/>
+              <circle class="head" cx="62" cy="11" r="6.5"/>
+              <path class="visor" d="M64 9 h5"/>
+            </svg>
+            <div class="road" aria-hidden="true"></div>
+            <div class="hobby-text">
+              <h3>Moto</h3>
+              <p>Estrada de chão, curva fechada e destino incerto. A moto é o que me leva até as trilhas.</p>
+            </div>
+          </article>
+          <article class="hobby hobby-books reveal">
+            <svg class="hobby-art books-art" viewBox="0 0 140 90" aria-hidden="true">
+              <rect class="b1" x="22" y="58" width="96" height="14" rx="2"/>
+              <rect class="b2" x="28" y="44" width="84" height="14" rx="2"/>
+              <rect class="b3" x="18" y="30" width="92" height="14" rx="2"/>
+              <g class="open-book"><path class="page pl" d="M70 26 Q52 14 34 20 V4 Q52 -2 70 10Z"/><path class="page pr" d="M70 26 Q88 14 106 20 V4 Q88 -2 70 10Z"/></g>
+            </svg>
+            <div class="hobby-text">
+              <h3>Livros</h3>
+              <p>Sempre tem um livro na mochila, para ler na beira do rio ou antes de dormir.</p>
+            </div>
+          </article>
+          <article class="hobby hobby-music reveal">
+            <div class="music-art" aria-hidden="true">
+              <div class="vinyl"><i></i></div>
+              <div class="eq"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="hobby-text">
+              <h3>Música</h3>
+              <p>Trilha sonora para codar e para a estrada. E quando dá, o melhor som é o da água caindo.</p>
+              <button type="button" class="hobby-play" id="hobbyPlay">ouvir a natureza</button>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <svg class="divider" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90 V50 Q 180 10 360 45 T 720 40 T 1080 30 T 1440 50 V90Z"/></svg>
+    </section>
+
+    <!-- HABILIDADES -->
+    <section id="habilidades" class="section light">
+      <div class="container">
+        <span class="eyebrow reveal">02 · Habilidades</span>
+        <h2 class="reveal">Meu ecossistema</h2>
+        <p class="lead reveal">Cada ferramenta é uma planta que venho cultivando. Algumas já viraram árvore, outras ainda estão brotando.</p>
+        <div class="tabs reveal" role="tablist" id="skillTabs">
+          <button role="tab" class="active" data-cat="all">Tudo</button>
+          <button role="tab" data-cat="dev">Desenvolvimento</button>
+          <button role="tab" data-cat="dados">Dados</button>
+          <button role="tab" data-cat="ferramentas">Ferramentas</button>
+        </div>
+        <div class="skills" id="skills"></div>
+      </div>
+      <svg class="divider" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90 V40 Q 240 0 480 35 T 960 45 T 1440 25 V90Z"/></svg>
+    </section>
+
+    <!-- PROJETOS -->
+    <section id="projetos" class="section dark">
+      <div class="container">
+        <span class="eyebrow reveal">03 · Projetos</span>
+        <h2 class="reveal">Trilhas percorridas</h2>
+        <p class="lead reveal">Cada placa é um sistema em produção na Datateck. Como o código pertence à empresa, aqui vai o resumo do que cada um faz e automatiza. A dificuldade da trilha mostra o tamanho do desafio.</p>
+        <p class="data-note reveal"><strong>Sobre as telas:</strong> as imagens são dos aplicativos reais, mas rodando num banco de teste local que criamos só para isso, com dados fictícios. Nenhum dado exibido é da Datateck.</p>
+        <div class="tabs reveal" id="projectTabs">
+          <button class="active" data-cat="all">Todos</button>
+          <button data-cat="pessoal">Projeto pessoal</button>
+          <button data-cat="solo">Feito por mim</button>
+          <button data-cat="equipe">Em equipe</button>
+        </div>
+        <div class="projects" id="projects"></div>
+      </div>
+      <svg class="divider" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90 V55 Q 300 15 600 45 T 1200 35 T 1440 45 V90Z"/></svg>
+    </section>
+
+    <!-- DO PROTÓTIPO À PRODUÇÃO -->
+    <section id="producao" class="section light">
+      <div class="container">
+        <span class="eyebrow reveal">04 · Do protótipo à produção</span>
+        <h2 class="reveal">Abrindo caminho para outros apps</h2>
+        <p class="lead reveal">Muitos sistemas nascem como protótipos dentro dos setores: Compras, Comercial, RH, Engenharia. Eles chegam até a nossa equipe, e é aí que eu entro: reviso a arquitetura, adequo o código ao padrão da plataforma, coloco no ar como site público e mantenho rodando.</p>
+
+        <ol class="pipeline reveal" aria-label="Etapas do processo">
+          <li><span class="step-n">1</span><h3>Protótipo do setor</h3><p>A área cria a primeira versão que resolve a dor dela.</p></li>
+          <li><span class="step-n">2</span><h3>Revisão de arquitetura</h3><p>Estrutura, segurança, dados e dependências passam por um pente-fino.</p></li>
+          <li><span class="step-n">3</span><h3>Adequação de código</h3><p>Padrão da casa: banco próprio, migrations, login único na plataforma e credenciais fora do código.</p></li>
+          <li><span class="step-n">4</span><h3>Deploy público</h3><p>Docker, imagens no registry, stack no Portainer, proxy e HTTPS.</p></li>
+          <li><span class="step-n">5</span><h3>Manutenção</h3><p>Correção de bugs, evolução e alinhamento contínuo com o setor.</p></li>
+        </ol>
+
+        <p class="deployed-head reveal"><strong id="deployedCount">0</strong> apps adequados, publicados e mantidos por mim</p>
+        <div class="deployed" id="deployed"></div>
+      </div>
+      <svg class="divider" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90 V45 Q 260 5 520 40 T 1040 38 T 1440 30 V90Z"/></svg>
+    </section>
+
+    <!-- OUTRAS FRENTES -->
+    <section id="frentes-sec" class="section dark">
+      <div class="container">
+        <span class="eyebrow reveal">05 · Outras frentes</span>
+        <h2 class="reveal">Além dos apps</h2>
+        <p class="lead reveal">Nem todo trabalho vira um sistema com nome. Boa parte do meu dia é dado correndo, automação rodando e IA ajudando a equipe.</p>
+        <div class="frentes" id="frentes"></div>
+      </div>
+      <svg class="divider" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90 V50 Q 200 15 460 42 T 980 36 T 1440 48 V90Z"/></svg>
+    </section>
+
+    <!-- TRAJETÓRIA -->
+    <section id="trilha" class="section light">
+      <div class="container">
+        <span class="eyebrow reveal">06 · Trajetória</span>
+        <h2 class="reveal">A trilha até aqui</h2>
+        <p class="lead reveal">Role a página e acompanhe o caminho.</p>
+        <div class="trail" id="trail">
+          <svg class="trail-svg" id="trailSvg" aria-hidden="true">
+            <path class="trail-base" id="trailBase"/>
+            <path class="trail-progress" id="trailProgress"/>
+          </svg>
+          <div class="hiker" id="hiker" aria-hidden="true">
+            <svg class="moto-svg" viewBox="0 0 122 72" aria-hidden="true">
+              <g class="wheel w1"><circle class="tire" cx="24" cy="54" r="13"/><circle class="rim" cx="24" cy="54" r="6.5"/><path class="spokes" d="M24 47.5v13M17.5 54h13"/></g>
+              <g class="wheel w2"><circle class="tire" cx="98" cy="54" r="13"/><circle class="rim" cx="98" cy="54" r="6.5"/><path class="spokes" d="M98 47.5v13M91.5 54h13"/></g>
+              <path class="fender" d="M8 47 Q14 34 32 37"/>
+              <path class="fender" d="M88 42 Q98 35 108 43"/>
+              <path class="arm" d="M24 54 L54 50"/>
+              <path class="pipe" d="M60 55 L34 51 L16 49"/>
+              <rect class="engine" x="48" y="38" width="22" height="15" rx="4"/>
+              <path class="frame" d="M50 38 L46 30 L84 28 M84 28 L98 54"/>
+              <path class="seat" d="M30 33 Q40 26 56 29 L54 33 L32 36 Z"/>
+              <path class="tank" d="M54 30 Q64 17 84 25 L82 31 Z"/>
+              <path class="frame" d="M82 22 L88 17 L95 18"/>
+              <circle class="light" cx="92" cy="28" r="3.8"/>
+              <path class="rider" d="M60 18 L50 30 M59 21 L86 20 M50 30 L63 39 L60 50"/>
+              <circle class="head" cx="62" cy="11" r="6.5"/>
+              <path class="visor" d="M64 9 h5"/>
+            </svg>
+          </div>
+          <ol class="milestones" id="milestones"></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTATO: cachoeira -->
+    <section id="contato" class="section falls-section">
+      <div class="container contact">
+        <div class="falls-wrap reveal">
+          <canvas id="falls" aria-label="Animação de uma cachoeira caindo em um poço" role="img"></canvas>
+        </div>
+        <div class="contact-card reveal">
+          <span class="eyebrow">07 · Contato</span>
+          <h2>Bora conversar?</h2>
+          <p>Tem um projeto, uma vaga ou quer indicar uma cachoeira? Minha caixa de entrada está sempre aberta.</p>
+          <a class="btn btn-primary" id="mailBtn" href="#contato" data-u="lucasaraujolima.dev" data-d="gmail.com">ver meu e-mail</a>
+          <ul class="socials">
+            <li><a href="#" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/lucas-araujo-de-lima-88b5b6333/" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="#" target="_blank" rel="noopener">Instagram</a></li>
+          </ul>
+        </div>
+      </div>
+      <footer class="footer">
+        <p><code class="foot-code">// feito com café, código e ar puro da serra</code> · © <span id="year"></span> Lucas Araujo de Lima</p>
+      </footer>
+    </section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
