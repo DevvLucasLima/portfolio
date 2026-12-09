@@ -29,6 +29,58 @@ window.PORTFOLIO = {
     { cat: "ferramentas", name: "Git & GitHub", icons: ["git", "github"], level: 80 },
   ],
 
+  // Carrossel da seção "Destaques" (topo da página, antes de "Sobre").
+  // project: nome exibido   tag: subtítulo curto   img: assets/...   title/text: o slide
+  // cta (opcional): { label, url } -- link externo, abre em nova aba
+  destaques: [
+    {
+      project: "Datateck Platform", tag: "Datateck · Base do Tech Lead",
+      img: "assets/projetos/platform/admin-antes.jpg",
+      title: "Um admin que ninguém se arriscava a mexer",
+      text: "Painel administrativo da plataforma inteira no visual padrão do Django: sem dashboard, sem busca de verdade, sem nada pensado para quem usa todo dia — assim por meses.",
+    },
+    {
+      project: "Datateck Platform", tag: "Datateck · Base do Tech Lead",
+      img: "assets/projetos/platform/admin-dashboard.jpg",
+      title: "Reconstruí o admin inteiro, de ponta a ponta",
+      text: "Dashboard com mapa de modelos, fila de qualidade de dados, histórico de ações e um assistente embutido que aprende por confirmação/correção do usuário — sem IA generativa.",
+    },
+    {
+      project: "Datateck Platform", tag: "Datateck · Base do Tech Lead",
+      img: "assets/projetos/platform/admin-listagem.jpg",
+      title: "Listagens, formulários e login também novos",
+      text: "Busca que funciona de verdade, filtros usáveis, atalhos de teclado e um formulário sem widget quebrado — zero reskin de cor, estrutura nova sobre o Django puro.",
+    },
+    {
+      project: "Pronto", tag: "Projeto pessoal · SaaS",
+      img: "assets/projetos/pronto/hero.jpg",
+      title: "Pronto: a papelada da agroindústria em dia",
+      text: "SaaS que organiza boas práticas, lotes, validade e documentos que vencem para a agroindústria familiar do RS — e não parou de crescer desde a primeira versão.",
+      cta: { label: "Ver o site", url: "https://pronto-site-doc.pages.dev" },
+    },
+    {
+      project: "Pronto", tag: "Projeto pessoal · SaaS",
+      img: "assets/projetos/pronto/compras.jpg",
+      title: "Compras públicas: acha a chamada antes do prazo",
+      text: "Lê o portal oficial do governo (PNCP) e mostra o que cada prefeitura do RS está comprando da agricultura familiar, com os documentos já conferidos.",
+      cta: { label: "Ver o site", url: "https://pronto-site-doc.pages.dev" },
+    },
+    {
+      project: "Pronto", tag: "Projeto pessoal · SaaS",
+      img: "assets/projetos/pronto/rotulo.jpg",
+      title: "Rótulo: tabela nutricional a partir da receita",
+      text: "Digita os ingredientes e o peso final, e o Pronto calcula a tabela por porção, o %VD e avisa se o produto precisa da lupa de alto em açúcar, gordura ou sódio.",
+      cta: { label: "Ver o site", url: "https://pronto-site-doc.pages.dev" },
+    },
+    {
+      project: "Pronto", tag: "Projeto pessoal · SaaS",
+      img: "assets/projetos/pronto/dossie.jpg",
+      title: "Dossiê: o Selo Arte montado sozinho",
+      text: "Junta a lista de documentos do Selo Arte com o que já está no cofre e no caderno, e mostra exatamente o que falta — sem recomeçar do zero a cada produto.",
+      cta: { label: "Ver o site", url: "https://pronto-site-doc.pages.dev" },
+    },
+  ],
+
   // cat: "dev" | "dados" | "auto"   trail: 1 (leve) a 3 (pesada)
   // autoria: "pessoal" (meu, fora da empresa) | "solo" (feito inteiramente por mim) | "equipe" (em colaboração)
   // status (opcional): etiqueta extra, ex.: "Em desenvolvimento"
@@ -53,7 +105,7 @@ window.PORTFOLIO = {
         "Cofre de documentos (CAF, laudo da água, alvarás) que avisa 30 dias antes de vencer",
         "Fecha o mês com totais, estimativa do eSocial e planilhas prontas para o contador e a fiscalização",
       ],
-      stack: ["React", "TypeScript", "Supabase", "PostgreSQL", "Three.js", "Vercel"],
+      stack: ["React", "TypeScript", "Supabase", "PostgreSQL", "Three.js", "Cloudflare Pages"],
     },
     {
       title: "SafeStock",

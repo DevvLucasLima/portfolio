@@ -358,6 +358,61 @@
     return { open };
   })();
 
+  /* ======================================================
+     Carrossel de Destaques (topo da página)
+     ====================================================== */
+  function renderDestaques() {
+    const track = $("#spotTrack"), dotsEl = $("#spotDots"), spot = $("#spotlight");
+    const slides = DATA.destaques || [];
+    if (!track || !slides.length) return;
+
+    track.innerHTML = slides
+      .map((s, i) => `
+      <article class="spot-slide" aria-hidden="${i === 0 ? "false" : "true"}">
+        <figure class="spot-media"><img src="${s.img}" alt="${s.title}" loading="${i === 0 ? "eager" : "lazy"}" /></figure>
+        <div class="spot-info">
+          <span class="spot-tag">${s.project}${s.tag ? " · " + s.tag : ""}</span>
+          <h3>${s.title}</h3>
+          <p>${s.text}</p>
+          ${s.cta ? `<a href="${s.cta.url}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">${s.cta.label}<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a>` : ""}
+        </div>
+      </article>`)
+      .join("");
+    dotsEl.innerHTML = slides
+      .map((_, i) => `<button type="button" aria-label="Ir para o destaque ${i + 1}" class="${i === 0 ? "active" : ""}"></button>`)
+      .join("");
+
+    const slideEls = $$(".spot-slide", track);
+    const dots = $$("button", dotsEl);
+    let idx = 0, timer;
+
+    function goTo(i) {
+      idx = (i + slides.length) % slides.length;
+      track.style.transform = `translateX(-${idx * 100}%)`;
+      dots.forEach((d, di) => d.classList.toggle("active", di === idx));
+      slideEls.forEach((el, si) => el.setAttribute("aria-hidden", si === idx ? "false" : "true"));
+    }
+    function restart() {
+      clearInterval(timer);
+      if (reduce) return;
+      timer = setInterval(() => goTo(idx + 1), 6500);
+    }
+
+    $("#spotPrev").addEventListener("click", () => { goTo(idx - 1); restart(); });
+    $("#spotNext").addEventListener("click", () => { goTo(idx + 1); restart(); });
+    dots.forEach((d, i) => d.addEventListener("click", () => { goTo(i); restart(); }));
+    spot.addEventListener("mouseenter", () => clearInterval(timer));
+    spot.addEventListener("mouseleave", restart);
+    spot.addEventListener("focusin", () => clearInterval(timer));
+    spot.addEventListener("focusout", restart);
+    spot.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") { goTo(idx - 1); restart(); }
+      else if (e.key === "ArrowRight") { goTo(idx + 1); restart(); }
+    });
+
+    restart();
+  }
+
   function renderDeployed() {
     const list = DATA.deployed || [];
     $("#deployed").innerHTML = list
@@ -765,6 +820,7 @@
   buildBirds();
   buildTreeline($("#treesBack"), 34, 90, 150, 30);
   buildTreeline($("#treesFront"), 22, 120, 200, 18);
+  renderDestaques();
   renderSkills();
   renderProjects();
   renderDeployed();
