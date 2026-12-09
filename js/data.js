@@ -168,15 +168,20 @@ window.PORTFOLIO = {
       title: "Datateck Platform",
       gallery: [
         { src: "assets/projetos/platform/apphub.jpg", caption: "AppHub: a porta de entrada que reúne os apps da plataforma" },
+        { src: "assets/projetos/platform/admin-antes.jpg", caption: "Antes: Django admin padrão, sem dashboard, sem busca — assim por meses" },
+        { src: "assets/projetos/platform/admin-dashboard.jpg", caption: "Depois: dashboard com mapa de modelos, fila de qualidade e assistente embutido" },
+        { src: "assets/projetos/platform/admin-listagem.jpg", caption: "Depois: listagens com busca, filtros e ações, no lugar do Django admin puro" },
       ],
       cat: "dev", autoria: "equipe", origem: "techlead", org: "Datateck", trail: 3,
-      desc: "A esteira que transforma código em produção: junta todos os apps da casa numa imagem Docker única, construída, validada e publicada sem intervenção manual.",
+      desc: "A esteira que transforma código em produção: junta todos os apps da casa numa imagem Docker única, construída, validada e publicada sem intervenção manual. Também onde reconstruí o admin inteiro, que seguia no visual padrão do Django havia meses sem ninguém se arriscar a mexer.",
       highlights: [
         "Merge vira release, que vira imagem: pipeline automático em runners self-hosted",
         "Valida o grafo de migrations em todo build. Imagem quebrada nunca é publicada",
         "Preflight compara registry, container e banco antes do deploy, que sobe sem downtime",
+        "Redesenhei o admin inteiro (dashboard, listagens, formulários, login) — zero reskin, estrutura nova de ponta a ponta sobre o Django puro que ninguém tinha tocado",
+        "Assistente embutido no admin que aprende sozinho: cada resposta pode ser confirmada ou corrigida, e a correção vira conhecimento permanente, sem IA generativa",
       ],
-      stack: ["Docker", "GitHub Actions", "Django", "Portainer", "Shell"],
+      stack: ["Docker", "GitHub Actions", "Django", "Portainer", "Shell", "CSS/JS"],
     },
     {
       title: "GearFlow",
