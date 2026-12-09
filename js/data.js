@@ -168,8 +168,9 @@ window.PORTFOLIO = {
       title: "Datateck Platform",
       gallery: [
         { src: "assets/projetos/platform/apphub.jpg", caption: "AppHub: a porta de entrada que reúne os apps da plataforma" },
-        { src: "assets/projetos/platform/admin-dashboard.jpg", caption: "Admin redesenhado: dashboard com mapa de modelos, fila de qualidade e assistente embutido" },
-        { src: "assets/projetos/platform/admin-listagem.jpg", caption: "Listagens com busca, filtros e ações que antes eram o Django admin puro" },
+        { src: "assets/projetos/platform/admin-antes.jpg", caption: "Antes: Django admin padrão, sem dashboard, sem busca — assim por meses" },
+        { src: "assets/projetos/platform/admin-dashboard.jpg", caption: "Depois: dashboard com mapa de modelos, fila de qualidade e assistente embutido" },
+        { src: "assets/projetos/platform/admin-listagem.jpg", caption: "Depois: listagens com busca, filtros e ações, no lugar do Django admin puro" },
       ],
       cat: "dev", autoria: "equipe", origem: "techlead", org: "Datateck", trail: 3,
       desc: "A esteira que transforma código em produção: junta todos os apps da casa numa imagem Docker única, construída, validada e publicada sem intervenção manual. Também onde reconstruí o admin inteiro, que seguia no visual padrão do Django havia meses sem ninguém se arriscar a mexer.",
