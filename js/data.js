@@ -53,9 +53,9 @@ window.PORTFOLIO = {
     },
     {
       project: "Pronto", tag: "Projeto pessoal · SaaS",
-      img: "assets/projetos/pronto/hero.jpg",
+      img: "assets/projetos/pronto/hoje.jpg",
       title: "Pronto: a papelada da agroindústria em dia",
-      text: "SaaS que organiza boas práticas, lotes, validade e documentos que vencem para a agroindústria familiar do RS — e não parou de crescer desde a primeira versão.",
+      text: "Tela \"Hoje\": rotina de boas práticas, pendentes e documentos que vencem, tudo num só lugar — e o app não parou de crescer desde a primeira versão.",
       cta: { label: "Ver o site", url: "https://pronto-site-doc.pages.dev" },
     },
     {
