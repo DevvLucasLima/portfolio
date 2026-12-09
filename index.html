@@ -33,6 +33,7 @@
       lucas<span>.dev</span>
     </a>
     <nav class="menu" id="menu">
+      <a href="#destaques">Destaques</a>
       <a href="#sobre">Sobre</a>
       <a href="#habilidades">Habilidades</a>
       <a href="#projetos">Projetos</a>
@@ -103,6 +104,28 @@
       </a>
     </section>
 
+    <!-- DESTAQUES -->
+    <section id="destaques" class="section light">
+      <div class="container">
+        <span class="eyebrow reveal">01 · Destaques</span>
+        <h2 class="reveal">O que mais me orgulho de ter feito</h2>
+        <p class="lead reveal">Dois trabalhos que mudaram de verdade o que já existia: um admin que ficou meses no padrão puro do Django sem ninguém se arriscar a mexer, e um SaaS pessoal que foi ganhando módulo atrás de módulo.</p>
+      </div>
+      <div class="spotlight reveal" id="spotlight">
+        <button type="button" class="spot-arrow prev" id="spotPrev" aria-label="Destaque anterior">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <div class="spot-viewport">
+          <div class="spot-track" id="spotTrack"></div>
+        </div>
+        <button type="button" class="spot-arrow next" id="spotNext" aria-label="Próximo destaque">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </div>
+      <div class="spot-dots" id="spotDots"></div>
+      <svg class="divider" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90 V45 Q 260 5 520 40 T 1000 30 T 1440 40 V90Z"/></svg>
+    </section>
+
     <!-- SOBRE -->
     <section id="sobre" class="section dark forest-floor">
       <div class="container about">
@@ -127,7 +150,7 @@
           </figure>
         </div>
         <div class="about-text">
-          <span class="eyebrow reveal">01 · Sobre mim</span>
+          <span class="eyebrow reveal">02 · Sobre mim</span>
           <h2 class="reveal">Entre linhas de código e trilhas na mata</h2>
           <p class="reveal">Trabalho com engenharia de dados, desenvolvimento de aplicações e automação. Na Datateck, transformo processos manuais e cheios de erro em sistemas integrados: pipelines ETL/ELT com Airflow e BigQuery, APIs que fazem ferramentas diferentes conversarem e agentes de IA que ajudam a equipe no dia a dia.</p>
           <p class="reveal">Gosto de entender o problema por inteiro e validar o dado na origem antes de escrever a primeira linha, do mesmo jeito que estudo o caminho antes de encarar uma trilha. Sou técnico em TI e estou cursando Engenharia de Software.</p>
@@ -216,7 +239,7 @@
     <!-- HABILIDADES -->
     <section id="habilidades" class="section light">
       <div class="container">
-        <span class="eyebrow reveal">02 · Habilidades</span>
+        <span class="eyebrow reveal">03 · Habilidades</span>
         <h2 class="reveal">Meu ecossistema</h2>
         <p class="lead reveal">Cada ferramenta é uma planta que venho cultivando. Algumas já viraram árvore, outras ainda estão brotando.</p>
         <div class="tabs reveal" role="tablist" id="skillTabs">
@@ -233,7 +256,7 @@
     <!-- PROJETOS -->
     <section id="projetos" class="section dark">
       <div class="container">
-        <span class="eyebrow reveal">03 · Projetos</span>
+        <span class="eyebrow reveal">04 · Projetos</span>
         <h2 class="reveal">Trilhas percorridas</h2>
         <p class="lead reveal">Cada placa é um sistema em produção na Datateck. Como o código pertence à empresa, aqui vai o resumo do que cada um faz e automatiza. A dificuldade da trilha mostra o tamanho do desafio.</p>
         <p class="data-note reveal"><strong>Sobre as telas:</strong> as imagens são dos aplicativos reais, mas rodando num banco de teste local que criamos só para isso, com dados fictícios. Nenhum dado exibido é da Datateck.</p>
@@ -251,7 +274,7 @@
     <!-- DO PROTÓTIPO À PRODUÇÃO -->
     <section id="producao" class="section light">
       <div class="container">
-        <span class="eyebrow reveal">04 · Do protótipo à produção</span>
+        <span class="eyebrow reveal">05 · Do protótipo à produção</span>
         <h2 class="reveal">Abrindo caminho para outros apps</h2>
         <p class="lead reveal">Muitos sistemas nascem como protótipos dentro dos setores: Compras, Comercial, RH, Engenharia. Eles chegam até a nossa equipe, e é aí que eu entro: reviso a arquitetura, adequo o código ao padrão da plataforma, coloco no ar como site público e mantenho rodando.</p>
 
@@ -272,7 +295,7 @@
     <!-- OUTRAS FRENTES -->
     <section id="frentes-sec" class="section dark">
       <div class="container">
-        <span class="eyebrow reveal">05 · Outras frentes</span>
+        <span class="eyebrow reveal">06 · Outras frentes</span>
         <h2 class="reveal">Além dos apps</h2>
         <p class="lead reveal">Nem todo trabalho vira um sistema com nome. Boa parte do meu dia é dado correndo, automação rodando e IA ajudando a equipe.</p>
         <div class="frentes" id="frentes"></div>
@@ -283,7 +306,7 @@
     <!-- TRAJETÓRIA -->
     <section id="trilha" class="section light">
       <div class="container">
-        <span class="eyebrow reveal">06 · Trajetória</span>
+        <span class="eyebrow reveal">07 · Trajetória</span>
         <h2 class="reveal">A trilha até aqui</h2>
         <p class="lead reveal">Role a página e acompanhe o caminho.</p>
         <div class="trail" id="trail">
